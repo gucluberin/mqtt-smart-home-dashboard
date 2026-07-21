@@ -1,34 +1,40 @@
-# BIL214 MQTT Akıllı Ev Projesi
+BIL214 MQTT Smart Home Project
 
-Bu repo BIL214 Bilgisayar Ağları dersi proje ödevi için oluşturulmuştur. Projede MQTT protokolü kullanarak publish-subscribe mantığıyla çalışan bir haberleşme sistemi yapıldı. Senaryo olarak akıllı ev sistemi (sıcaklık ve nem sensörleri) seçildi. Ek olarak verileri anlık görmek için basit bir web arayüzü eklendi.
+This repository was created for the BIL214 Computer Networks course project. In this project, a communication system operating on a publish-subscribe architecture using the MQTT protocol was developed. A smart home system (featuring temperature and humidity sensors) was chosen as the scenario. Additionally, a simple web interface was added to view the data in real-time.
 
-Kullanılan araçlar:
-- Python 
-- Mosquitto MQTT Broker (localhost üzerinden 1883 portu)
-- paho-mqtt kütüphanesi
-- gradio (arayüz için)
+Tools Used
+Python
 
-## Kurulum ve Gereksinimler
+Mosquitto MQTT Broker (running locally on port 1883)
 
-Projeyi bilgisayarınızda çalıştırmak için öncelikle Mosquitto'nun kurulu ve arka planda çalışıyor olması gerekiyor.
+paho-mqtt library
 
-Gerekli python kütüphanelerini kurmak için şu komutu kullanabilirsiniz:
+Gradio (for the user interface)
+
+Installation and Requirements
+To run this project on your computer, Mosquitto must be installed and running in the background.
+
+You can install the required Python libraries by running the following command:
 pip install paho-mqtt==1.6.1 gradio
 
-## Çalıştırma Adımları
+Execution Steps
+The project consists of two separate files, so you will need to open two different terminal windows.
 
-Proje iki ayrı dosyadan oluşuyor, o yüzden iki farklı terminal penceresi kullanmanız gerekecek.
+Start the Interface First:
 
-1. İlk önce arayüzü başlatalım. Terminalde projenin olduğu dizine gidip şunu yazın:
-python subscriber_ui.py
+Navigate to the project directory in your terminal and run: python subscriber_ui.py
 
-Bu komut çalışınca size bir adres verecek (genelde http://127.0.0.1:7860). Tarayıcıdan bu adrese girip arayüzü açık bırakın.
+Once this command runs, it will provide an address (usually http://127.0.0.1:7860). Open this address in your web browser and leave the interface open.
 
-2. Veri akışını başlatmak için yeni bir terminal açın ve şunu çalıştırın:
-python publisher.py
+Start the Data Stream:
 
-Bu kod çalışmaya başladığında her 3 saniyede bir rastgele sıcaklık ve nem verisi üretip broker'a yollayacaktır. Tarayıcıdaki arayüze dönerseniz sayfayı yenilemeden değerlerin değiştiğini görebilirsiniz. Veri akışını durdurmak isterseniz publisher terminalinde ctrl+c yapabilirsiniz.
+Open a new terminal window and run: python publisher.py
 
-## Dosya Yapısı
-- publisher.py: Veri üreten ve topic'lere (ev/oturma_odasi/sicaklik vb.) publish eden kod.
-- subscriber_ui.py: İlgili topic'leri dinleyip web arayüzünde gösteren kod.
+When this script starts running, it will generate random temperature and humidity data every 3 seconds and publish them to the broker. If you return to the browser interface, you will see the values updating in real-time without needing to refresh the page.
+
+To stop the data flow, press Ctrl + C in the publisher terminal.
+
+File Structure
+publisher.py: The code that generates data and publishes it to specific topics (such as home/living_room/temperature, etc.).
+
+subscriber_ui.py: The code that listens to the relevant topics and displays them on the web interface.
